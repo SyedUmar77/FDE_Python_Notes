@@ -28,11 +28,11 @@ def get_db():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        password="root",
+        password="",
         database="student_db"
     )
-class User(BaseModel):
-    username: str
+class User(BaseModel): # User model for signup and login
+    username: str  # Username cannot be only numbers, validated in check_username
     password: str
 
     @field_validator("username")
