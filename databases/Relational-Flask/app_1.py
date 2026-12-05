@@ -65,8 +65,8 @@ def add_employee():  # id is auto-incremented, so we don't need to provide it
         cursor.close()
         conn.close()
 
-# 4️⃣ Update employee by ID
-@app.route('/employees/update/<int:employee_id>', methods=['PUT'])
+# 4️⃣ Update employee by ID  
+@app.route('/employees/update/<int:employee_id>', methods=['PUT'])  # PUT - Update all fields, PATCH - Update specific fields
 def update_employee(employee_id):
     data = request.json
     name = data.get('name')
