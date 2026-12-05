@@ -4,19 +4,19 @@ import pymysql
 app = Flask(__name__)
 
 # =========================
-# RDS MASTER / WRITER CONFIG
+# DATABASE CONFIG
 # =========================
-HOST = 'localhost'  # master endpoint
+HOST = 'localhost'  
 USER = 'root'
-PASSWORD = 'root'
-DB_NAME = 'dev'
-TABLE_NAME = 'users'
+PASSWORD = '160421747028'
+DB_NAME = 'test'
+TABLE_NAME = 'employees'
 
 # =========================
-# GET ALL USERS
+# GET ALL EMPLOYEES
 # =========================
-@app.route('/users', methods=['GET'])
-def get_users():
+@app.route('/employees', methods=['GET'])
+def get_employees():
     try:
         # Connect to master DB
         connection = pymysql.connect(
@@ -29,10 +29,10 @@ def get_users():
 
         with connection.cursor() as cursor:
             cursor.execute(f"SELECT * FROM {TABLE_NAME} LIMIT 10;")
-            users = cursor.fetchall()
+            employees = cursor.fetchall()
 
-        # ✅ Return only the user data
-        return jsonify(users)
+        # ✅ Return only the employee data
+        return jsonify(employees)
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
