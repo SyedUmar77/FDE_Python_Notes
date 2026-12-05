@@ -8,7 +8,7 @@ app = Flask(__name__)
 # =========================
 HOST = 'localhost'  
 USER = 'root'
-PASSWORD = '160421747028'
+PASSWORD = ''
 DB_NAME = 'test'
 TABLE_NAME = 'employees'
 
