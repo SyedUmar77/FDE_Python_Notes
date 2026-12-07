@@ -15,7 +15,7 @@ app = FastAPI()
 # CORS Configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500"], # If given 'https' instead of 'http', the frontemd cannot connect to the backend because the server is running on http and not https. So, the origin must match exactly.
+    allow_origins=["http://127.0.0.1:5501"], # If given 'https' instead of 'http', the frontemd cannot connect to the backend because the server is running on http and not https. So, the origin must match exactly.
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], # even here, If we remove 'DELETE' from the list, then the DELETE request will not work i.e.; we cannot delete a record. So, the methods must match exactly.
     allow_headers=["*"]
 )
