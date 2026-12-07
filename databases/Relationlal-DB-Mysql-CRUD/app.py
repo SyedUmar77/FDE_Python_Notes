@@ -7,7 +7,7 @@ def get_db_connection(): # connect DB
     return pymysql.connect(
         host="localhost",
         user="root",
-        password="root",
+        password="",
         database="student_db",
         
     )
