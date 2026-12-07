@@ -1,12 +1,12 @@
-from fastapi import FastAPI, Header, HTTPException, Depends # FastAPI -> Creates the application # Header -> Reads request headers # HTTPException -> Raises HTTP exceptions # Depends -> Dependency injection
-from fastapi import WebSocket, WebSocketDisconnect # WebSocket -> Creates a WebSocket endpoint # WebSocketDisconnect -> Handles WebSocket disconnections # (WebSocket communication and disconnect handling) 
-from fastapi.middleware.cors import CORSMiddleware # CORS -> Cross-Origin Resource Sharing (CORS) middleware to allow cross-origin requests
-from pydantic import BaseModel, field_validator # Pydantic -> Data validation and settings management using Python type annotations # BaseModel -> Base class for creating data models # field_validator -> Validates individual fields in a model
-from typing import Optional # Optional -> Indicates that a value can be of a specified type or None i.e.; Marks a field as optional
-from jose import jwt, JWTError # jose -> JavaScript Object Signing and Encryption (JOSE) library for handling JSON Web Tokens (JWT) # jwt -> Provides functions for encoding and decoding JWTs # JWTError -> Exception class for handling JWT-related errors
-from datetime import datetime, timedelta, timezone # datetime -> Provides classes for manipulating dates and times # timedelta -> Represents the difference between two dates or times # timezone -> Provides support for time zones
-import mysql.connector # mysql.connector -> MySQL database connector for Python
-import bcrypt # bcrypt -> Library for hashing and checking passwords using the bcrypt algorithm
+from fastapi import FastAPI, Header, HTTPException, Depends  # FastAPI -> Creates the application # Header -> Reads request headers # HTTPException -> Raises HTTP exceptions # Depends -> Dependency injection
+from fastapi import WebSocket, WebSocketDisconnect           # WebSocket -> Creates a WebSocket endpoint # WebSocketDisconnect -> Handles WebSocket disconnections # (WebSocket communication and disconnect handling) 
+from fastapi.middleware.cors import CORSMiddleware           # CORS -> Cross-Origin Resource Sharing (CORS) middleware to allow cross-origin requests
+from pydantic import BaseModel, field_validator              # Pydantic -> Data validation and settings management using Python type annotations # BaseModel -> Base class for creating data models # field_validator -> Validates individual fields in a model
+from typing import Optional                                  # Optional -> Indicates that a value can be of a specified type or None i.e.; Marks a field as optional
+from jose import jwt, JWTError                               # jose -> JavaScript Object Signing and Encryption (JOSE) library for handling JSON Web Tokens (JWT) # jwt -> Provides functions for encoding and decoding JWTs # JWTError -> Exception class for handling JWT-related errors
+from datetime import datetime, timedelta, timezone           # datetime -> Provides classes for manipulating dates and times # timedelta -> Represents the difference between two dates or times # timezone -> Provides support for time zones
+import mysql.connector                                       # mysql.connector -> MySQL database connector for Python
+import bcrypt                                                # bcrypt -> Library for hashing and checking passwords using the bcrypt algorithm
 
 # FastAPI Application (Creating an instance)
 app = FastAPI() 
@@ -53,7 +53,7 @@ class Student(BaseModel): # Student model for CRUD operations (POST, PUT)
 
 
 class UpdateStudent(BaseModel): # UpdateStudent model for CRUD operations (PATCH)
-    name: Optional[str] = None # UpdateStudent has optional fields because a PATCH request may contain only one field, such as {"age": 25}.
+    name: Optional[str] = None  # UpdateStudent has optional fields because a PATCH request may contain only one field, such as {"age": 25}.
     age: Optional[int] = None
     course: Optional[str] = None
 
@@ -178,7 +178,7 @@ def verify_token(authorization: str = Header(...)):
 # GET - All Students (With Query Parameter)
 @app.get("/students")
 def get_students(
-    course: Optional[str] = None, # Query parameter to filter students by course # If course is provided, the SQl adds WHERE course=%s; Otherwise it runs SELECT * FROM students.
+    course: Optional[str] = None,  # Query parameter to filter students by course # If course is provided, the SQL adds WHERE course=%s; Otherwise it runs SELECT * FROM students.
     user=Depends(verify_token)
 ):
 
