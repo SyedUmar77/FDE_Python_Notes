@@ -1,16 +1,18 @@
-from fastapi import FastAPI, Header, HTTPException, Depends
-from fastapi import WebSocket, WebSocketDisconnect
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, field_validator
-from typing import Optional
-from jose import jwt, JWTError
-from datetime import datetime, timedelta, timezone
-import mysql.connector
-import bcrypt
+from fastapi import FastAPI, Header, HTTPException, Depends # FastAPI -> Creates the application # Header -> Reads request headers # HTTPException -> Raises HTTP exceptions # Depends -> Dependency injection
+from fastapi import WebSocket, WebSocketDisconnect # WebSocket -> Creates a WebSocket endpoint # WebSocketDisconnect -> Handles WebSocket disconnections # (WebSocket communication and disconnect handling) 
+from fastapi.middleware.cors import CORSMiddleware # CORS -> Cross-Origin Resource Sharing (CORS) middleware to allow cross-origin requests
+from pydantic import BaseModel, field_validator # Pydantic -> Data validation and settings management using Python type annotations # BaseModel -> Base class for creating data models # field_validator -> Validates individual fields in a model
+from typing import Optional # Optional -> Indicates that a value can be of a specified type or None i.e.; Marks a field as optional
+from jose import jwt, JWTError # jose -> JavaScript Object Signing and Encryption (JOSE) library for handling JSON Web Tokens (JWT) # jwt -> Provides functions for encoding and decoding JWTs # JWTError -> Exception class for handling JWT-related errors
+from datetime import datetime, timedelta, timezone # datetime -> Provides classes for manipulating dates and times # timedelta -> Represents the difference between two dates or times # timezone -> Provides support for time zones
+import mysql.connector # mysql.connector -> MySQL database connector for Python
+import bcrypt # bcrypt -> Library for hashing and checking passwords using the bcrypt algorithm
 
-app = FastAPI()
+# FastAPI Application (Creating an instance)
+app = FastAPI() 
+# app is the central object. Every endpoint, middleware and WebSocket route is registered on it: @app.post("/signup"), @app.get("/students") and so on.
 
-# CORS
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:5500"], # If given 'https' instead of 'http', the frontemd cannot connect to the backend because the server is running on http and not https. So, the origin must match exactly.
@@ -24,13 +26,15 @@ ALGORITHM = "HS256"
 
 
 # MySQL Connection
-def get_db():
+def get_db(): # Every endpoint that needs the database calls get_db()
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",
-        database="student_db"
+        host="localhost",      # Where MySQL is running
+        user="root",           # MySQL username
+        password="",           # MySQL password
+        database="student_db"  # Database name
     )
+
+# Pydantic Models
 class User(BaseModel): # User model for signup and login
     username: str  # Username cannot be only numbers, validated in check_username
     password: str
@@ -42,14 +46,14 @@ class User(BaseModel): # User model for signup and login
             raise ValueError("Username cannot contain only numbers")
         return value
 
-class Student(BaseModel):
+class Student(BaseModel): # Student model for CRUD operations (POST, PUT)
     name: str
     age: int
     course: str
 
 
-class UpdateStudent(BaseModel):
-    name: Optional[str] = None
+class UpdateStudent(BaseModel): # UpdateStudent model for CRUD operations (PATCH)
+    name: Optional[str] = None # UpdateStudent has optional fields because a PATCH request may contain only one field, such as {"age": 25}.
     age: Optional[int] = None
     course: Optional[str] = None
 
@@ -169,12 +173,12 @@ def verify_token(authorization: str = Header(...)):
             status_code=401,
             detail="Invalid or expired token"
         )
+# Except '/signup', '/login' and '/ws', all other endpoints require a valid JWT token in the 'Authorization' header in the format: 'Bearer <token>' and they have 'user=Depends(verify_token)' for dependency injection to verify the token and extract the username.
 
-
-# GET - All Students (Query Parameter)
+# GET - All Students (With Query Parameter)
 @app.get("/students")
 def get_students(
-    course: Optional[str] = None,
+    course: Optional[str] = None, # Query parameter to filter students by course # If course is provided, the SQl adds WHERE course=%s; Otherwise it runs SELECT * FROM students.
     user=Depends(verify_token)
 ):
 
@@ -197,7 +201,7 @@ def get_students(
         conn.close()
 
 
-# GET - Student by ID (Path Parameter)
+# GET - Student by ID (With Path Parameter)
 @app.get("/students/{id}")
 def get_student(
     id: int,
@@ -269,7 +273,7 @@ def update_student(
             "UPDATE students SET name=%s, age=%s, course=%s WHERE id=%s",
             (student.name, student.age, student.course, id)
         )
-
+# after the UPDATE, we check if any rows were affected. if rowcount == 0, the code checks whether the student exists. # This matters because MySQl can report 0 changed rows when the new data is identical to the existing data, which is not the same as "student not found". 
         if cursor.rowcount == 0:
             cursor.execute(
                 "SELECT id FROM students WHERE id=%s",
@@ -299,7 +303,7 @@ def patch_student(
     user=Depends(verify_token)
 ):
 
-    data = student.model_dump(exclude_unset=True)
+    data = student.model_dump(exclude_unset=True) # model_dump(exclude_unset=True) returns a dictionary of only the fields that were provided in the PATCH request, excluding any fields that were not set. This allows for partial updates, where only the specified fields are updated while leaving the others unchanged.
 
     if not data:
         raise HTTPException(
@@ -363,7 +367,7 @@ def delete_student(
             (id,)
         )
 
-        if cursor.rowcount == 0:
+        if cursor.rowcount == 0: # it returns 404.
             raise HTTPException(
                 status_code=404,
                 detail="Student not found"
@@ -378,7 +382,7 @@ def delete_student(
         conn.close()
 
 
-# WEBSOCKET
+# WEBSOCKET # (The WebSocket route does not verify the JWT. If WebSocket access needs authentication, it must be added separately.)
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
 
