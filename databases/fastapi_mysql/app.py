@@ -98,7 +98,7 @@ def signup(user: User):
 def login(user: User):
 
     conn = get_db()
-    cursor = conn.cursor(dictionary=True)
+    cursor = conn.cursor(dictionary=True) # dictionary=True allows us to fetch rows as dictionaries instead of tuples, making it easier to access columns by name.
 
     try:
         cursor.execute(
