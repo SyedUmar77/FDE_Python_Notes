@@ -1,5 +1,6 @@
-fastapi
-uvicorn
-mysql-connector-python
-pydantic
-python-jose[cryptography]
+fastapi                      # Backend framework
+uvicorn                      # ASGI server for running FastAPI applications
+mysql-connector-python       # MySQL database connector for Python
+pydantic                     # Data validation and settings management
+python-jose[cryptography]    # JSON Web Token (JWT) implementation
+bcrypt                       # Password hashing library
