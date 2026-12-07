@@ -401,5 +401,5 @@ async def websocket_endpoint(websocket: WebSocket):
 
 
 if __name__ == "__main__":
-    import uvicorn
+    import uvicorn # uvicorn is an ASGI server that runs FastAPI applications. It is used to serve the FastAPI app and handle incoming HTTP requests.
     uvicorn.run(app, host="0.0.0.0", port=8000)
