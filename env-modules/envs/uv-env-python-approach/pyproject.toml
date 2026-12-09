@@ -4,11 +4,11 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "veera", email = "veerababu.narni232@gmail.com" }
+    { name = "Syed Umar" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
-    "openai>=3.51.0",
+    "openai>=3.66.0",
     "python-dotenv>=1.2.4",
 ]
 
@@ -16,8 +16,5 @@ dependencies = [
 uv-env-python-approach = "uv_env_python_approach:main"
 
 [build-system]
-requires = ["uv_build>=0.13.8,<0.14.0"]
+requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
-"AWSTemplateFormatVersion": "2010-09-09"
-"AWSTemplateFormatVersion": "2010-09-09"
-
