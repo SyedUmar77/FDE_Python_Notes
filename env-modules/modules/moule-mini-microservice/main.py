@@ -51,7 +51,7 @@ def make_payment(customer, amount):
 def main():
     print("=== MINI E-COMMERCE APPLICATION ===")
 
-    customer = register_customer("Veera")
+    customer = register_customer("Rahul")
     products = show_products()
 
     cart = []
